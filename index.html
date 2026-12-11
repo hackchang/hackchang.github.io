@@ -21,7 +21,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
 </head>
 <!-- intro-playing/booting: 첫 화면부터 터미널을 숨겨 두고 불꽃 인트로 → 부팅 로그 → 쉘 순서로 보여줌 (app.js가 해제) -->
-<body data-intro="fireworks" data-idle="60" class="intro-playing booting">
+<!-- data-story: 이 순서대로 명령 결과를 미리 그려 두고 스크롤로 보게 함 (app.js 스크롤 모드). 비우면 기존 입력형 -->
+<body data-intro="fireworks" data-idle="60" data-story="about,career,flow,research,pipeline,skills,awards,certifications,socials" class="intro-playing booting">
   <!-- JS가 꺼져 있으면 숨겨 둔 터미널을 보이게 하고 안내 -->
   <noscript>
     <style>#terminal { opacity: 1 !important; transform: none !important; } #input-line { display: none; }</style>

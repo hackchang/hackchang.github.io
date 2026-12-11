@@ -854,6 +854,150 @@ a.flow-chip:hover {
   }
 }
 
+/* ===== 스크롤 모드 (body[data-story]) ===== */
+/* 위쪽 구간 바로가기 메뉴: 좁은 화면에서는 가로로 밀어서 봄 */
+#story-nav {
+  position: relative;   /* 메뉴 항목 offsetLeft 기준 */
+  display: flex;
+  gap: 4px;
+  padding: 6px 12px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  flex-shrink: 0;
+  font-size: 12.5px;
+}
+
+#story-nav::-webkit-scrollbar {
+  display: none;
+}
+
+body.booting #story-nav {
+  visibility: hidden;
+}
+
+#story-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 2px 9px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+#story-nav a::before {
+  content: '$ ';
+  opacity: 0.5;
+}
+
+#story-nav a:hover {
+  color: var(--text);
+}
+
+#story-nav a.is-active {
+  color: var(--prompt-user);
+  border-color: var(--border);
+  background: var(--bg);
+}
+
+/* 구간 하나 = 명령어 줄 + 결과. 화면에 들어오면 명령어가 타이핑된 뒤 결과가 나타남 */
+.story-sec {
+  scroll-margin-top: 6px;
+  padding-bottom: 14px;
+}
+
+.story-sec + .story-sec {
+  border-top: 1px dashed var(--border);
+  padding-top: 6px;
+}
+
+.story-sec > .output-block {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.story-sec.is-pending > .output-block {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.story-sec.is-typing .cmd-text::after {
+  content: '▋';
+  color: var(--prompt-user);
+  margin-left: 1px;
+  animation: story-blink 0.7s steps(1) infinite;
+}
+
+@keyframes story-blink {
+  50% { opacity: 0; }
+}
+
+/* 스크롤 안내: 화면 아래 가운데에 떠 있다가 스크롤하면 사라짐 */
+#scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 5;
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  pointer-events: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--prompt-user);
+  background: color-mix(in srgb, var(--bg-header) 92%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 5px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* 안내가 떠 있는 동안 화면 아래쪽을 흐리게: 내용이 아래로 이어진다는 표시 */
+#terminal::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90px;
+  z-index: 4;
+  background: linear-gradient(to bottom, transparent, var(--bg) 85%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+#terminal.cue-on::after {
+  opacity: 1;
+}
+
+#scroll-cue.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+#scroll-cue:hover {
+  border-color: var(--prompt-user);
+}
+
+#scroll-cue .cue-arrow {
+  display: inline-block;
+  animation: cue-bounce 1.3s ease-in-out infinite;
+}
+
+@keyframes cue-bounce {
+  50% { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scroll-cue .cue-arrow {
+    animation: none;
+  }
+}
+
 /* ===== JavaScript가 꺼져 있을 때 안내 ===== */
 .noscript-msg {
   position: fixed;
